@@ -1,0 +1,19 @@
+#!/usr/bin/env php
+<?php
+
+// Acts like pdftotext for tests: "-v", or "-enc UTF-8 -q <file> -"
+$args = array_slice($argv, 1);
+
+if ($args === ['-v']) {
+    fwrite(STDERR, "pdftotext version 0.0 (fake)\n");
+    exit(0);
+}
+
+$file = $args[3] ?? '';
+
+if (! str_ends_with($file, '.pdf') || ! is_file($file)) {
+    fwrite(STDERR, "I/O Error: Couldn't open file '{$file}'\n");
+    exit(1);
+}
+
+echo "Page one\x0cPage two\x0c";

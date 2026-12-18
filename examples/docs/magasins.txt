@@ -1,0 +1,3 @@
+Magasin de Paris : 12 rue du Commerce, 75015 Paris. Ouvert du mardi au samedi, de 10 h à 19 h.
+Magasin de Lyon : 8 place Bellecour, 69002 Lyon. Ouvert du lundi au samedi, de 10 h à 19 h 30.
+Le service client répond par téléphone au 01 23 45 67 89, du lundi au vendredi de 9 h à 18 h.

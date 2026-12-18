@@ -1,0 +1,56 @@
+{
+    "name": "juksgraphic/chatbot",
+    "description": "A configurable PHP chatbot with RAG for OpenAI-compatible APIs",
+    "keywords": [
+        "juksgraphic",
+        "chatbot"
+    ],
+    "homepage": "https://github.com/juksgraphic-LLC/chatbot",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Kingsley",
+            "email": "kingsleyguillaume77@gmail.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "psr/log": "^3.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "pestphp/pest": "^4.0",
+        "smalot/pdfparser": "^2.15",
+        "spatie/ray": "^1.28"
+    },
+    "suggest": {
+        "ext-curl": "Needed by CurlHttpClient, the default HTTP client.",
+        "ext-pdo": "Needed by PdoStore to save conversations in a database.",
+        "smalot/pdfparser": "Lets PdfLoader read PDF files in pure PHP (or install pdftotext)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Juksgraphic\\ChatBot\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Juksgraphic\\ChatBot\\Tests\\": "tests"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest --exclude-group=live --exclude-group=mysql --exclude-group=pgsql",
+        "test-coverage": "vendor/bin/pest --coverage",
+        "format": "vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

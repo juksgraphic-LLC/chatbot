@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JuksShoes – chatbot demo</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+  #messages { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; min-height: 300px; }
+  .user { text-align: right; color: #1f4e8c; margin: .5rem 0; }
+  .bot { margin: .5rem 0; }
+  .refused { color: #8a5a00; }
+  form { display: flex; gap: .5rem; margin-top: 1rem; }
+  input[type=text] { flex: 1; padding: .5rem; }
+  small { color: #666; }
+</style>
+</head>
+<body>
+<h1>JuksShoes</h1>
+<p><small>Demo only: the library is backend. History is kept in this browser (localStorage).</small></p>
+<div id="messages"></div>
+<form id="form">
+  <input type="text" id="question" placeholder="Votre question…" autocomplete="off" required>
+  <button>Envoyer</button>
+</form>
+<p>
+  <label><input type="checkbox" id="stream" checked> streaming</label>
+  · <button type="button" id="reset">Nouvelle conversation</button>
+</p>
+<script>
+const KEY = 'juks-chat';
+const box = document.getElementById('messages');
+
+const load = () => JSON.parse(localStorage.getItem(KEY) || 'null');
+const save = (conversation) => localStorage.setItem(KEY, JSON.stringify(conversation));
+
+function add(text, css) {
+  const p = document.createElement('p');
+  p.className = css;
+  p.textContent = text;
+  box.append(p);
+  return p;
+}
+
+// Show the saved history
+for (const answer of load()?.answers ?? []) {
+  add(answer.question, 'user');
+  add(answer.answer, answer.refused ? 'bot refused' : 'bot');
+}
+
+async function ask(question) {
+  const body = JSON.stringify({ question, conversation: load() });
+  const reply = add('…', 'bot');
+
+  if (!document.getElementById('stream').checked) {
+    const data = await (await fetch('api.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body })).json();
+    if (data.error) { reply.textContent = data.error; return; }
+    reply.textContent = data.answer.answer;
+    reply.className = data.answer.refused ? 'bot refused' : 'bot';
+    save(data.conversation);
+    return;
+  }
+
+  // Read Server-Sent Events from a POST request
+  const response = await fetch('stream.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  reply.textContent = '';
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+
+    let end;
+    while ((end = buffer.indexOf('\n\n')) !== -1) {
+      const block = buffer.slice(0, end);
+      buffer = buffer.slice(end + 2);
+      const event = /^event: (.*)$/m.exec(block)?.[1];
+      const data = JSON.parse(/^data: (.*)$/m.exec(block)?.[1] ?? '{}');
+
+      if (event === 'text') reply.textContent += data.text;
+      if (event === 'error') reply.textContent = data.error;
+      if (event === 'done') {
+        reply.className = data.answer.refused ? 'bot refused' : 'bot';
+        save(data.conversation);
+      }
+    }
+  }
+}
+
+document.getElementById('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const input = document.getElementById('question');
+  add(input.value, 'user');
+  ask(input.value);
+  input.value = '';
+});
+
+document.getElementById('reset').addEventListener('click', () => {
+  localStorage.removeItem(KEY);
+  box.innerHTML = '';
+});
+</script>
+</body>
+</html>

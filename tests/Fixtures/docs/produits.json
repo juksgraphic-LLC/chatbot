@@ -1,0 +1,5 @@
+[
+    {"nom": "Basket Runner X", "categorie": "running", "prix": "89 €", "tailles": [38, 39, 40, 41, 42, 43, 44]},
+    {"nom": "Mocassin Classique", "categorie": "ville", "prix": "120 €", "tailles": [40, 41, 42]},
+    {"nom": "Botte Montagne", "categorie": "randonnee", "prix": "149 €", "impermeable": true}
+]

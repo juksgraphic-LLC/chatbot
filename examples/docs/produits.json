@@ -1,0 +1,6 @@
+[
+    {"nom": "Runner X", "type": "basket de running", "prix": "89 €", "tailles": [38, 39, 40, 41, 42, 43, 44, 45], "couleurs": ["noir", "blanc", "bleu"]},
+    {"nom": "City Classic", "type": "mocassin en cuir", "prix": "120 €", "tailles": [39, 40, 41, 42, 43]},
+    {"nom": "Trail Pro", "type": "chaussure de trail imperméable", "prix": "139 €", "tailles": [40, 41, 42, 43, 44]},
+    {"nom": "Kids Jump", "type": "basket enfant à scratch", "prix": "45 €", "tailles": [28, 29, 30, 31, 32, 33, 34, 35]}
+]
