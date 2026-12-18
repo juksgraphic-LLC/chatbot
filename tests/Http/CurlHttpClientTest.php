@@ -13,12 +13,19 @@ beforeAll(function () {
     $port = (int) substr(strrchr(stream_socket_get_name($socket, false), ':'), 1);
     fclose($socket);
 
+    // Windows has no /dev/null
+    $null = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';
+
     $GLOBALS['echoServerUrl'] = "http://127.0.0.1:{$port}";
     $GLOBALS['echoServer'] = proc_open(
         [PHP_BINARY, '-S', "127.0.0.1:{$port}", __DIR__.'/../Fixtures/echo-server.php'],
-        [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']],
+        [1 => ['file', $null, 'w'], 2 => ['file', $null, 'w']],
         $pipes,
     );
+
+    if ($GLOBALS['echoServer'] === false) {
+        throw new RuntimeException('Could not start the echo server.');
+    }
 
     // Wait until the server accepts connections
     for ($try = 0; $try < 50; $try++) {
