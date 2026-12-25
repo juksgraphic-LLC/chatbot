@@ -20,7 +20,7 @@
     },
     "require-dev": {
         "laravel/pint": "^1.0",
-        "pestphp/pest": "^4.0",
+        "pestphp/pest": "^5.5",
         "smalot/pdfparser": "^2.15",
         "spatie/ray": "^1.28"
     },
